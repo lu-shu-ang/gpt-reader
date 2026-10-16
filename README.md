@@ -21,5 +21,8 @@ npm test
 npm run build
 ```
 
-Load the generated `dist` directory from `chrome://extensions` with Developer
-mode enabled.
+Load the generated `dist` directory from `chrome://extensions` or
+`edge://extensions` with Developer mode enabled. After rebuilding an unpacked
+extension, click **Reload** on its extension card, then refresh any ChatGPT tabs
+that were already open. Reloading the extension alone does not replace scripts
+running in existing tabs.

@@ -1,4 +1,5 @@
 import "./styles.css";
+import { findAssistantAnswers } from "../shared/chatgpt-dom";
 import {
   type AnswerOutline,
   type HeadingInfo,
@@ -18,7 +19,6 @@ import {
 } from "../shared/settings";
 
 const ROOT_ID = "gpt-reader-root";
-const ASSISTANT_SELECTOR = "[data-message-author-role='assistant']";
 const MESSAGE_SELECTOR =
   "[data-message-author-role='user'],[data-message-author-role='assistant']";
 const TURN_SELECTOR = "[data-testid^='conversation-turn-'],article";
@@ -303,7 +303,7 @@ class ChatGptReader {
 
   private scan(): void {
     this.applyRoundLimit();
-    const answerElements = Array.from(document.querySelectorAll<HTMLElement>(ASSISTANT_SELECTOR)).filter(
+    const answerElements = findAssistantAnswers().filter(
       (element) => !element.closest(`[${HIDDEN_ROUND_ATTR}="true"]`)
     );
     this.refreshPageScrollListeners(answerElements);
