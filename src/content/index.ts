@@ -111,7 +111,7 @@ class ChatGptReader {
     this.observePage();
     this.observeSettings();
     window.addEventListener("scroll", this.queueActiveUpdate, { passive: true });
-    window.addEventListener("resize", this.queueActiveUpdate, { passive: true });
+    window.addEventListener("resize", this.handleWindowResize, { passive: true });
     document.addEventListener("scroll", this.handleDocumentScroll, {
       passive: true,
       capture: true
@@ -1012,15 +1012,20 @@ class ChatGptReader {
     }
   }
 
+  private handleWindowResize = (): void => {
+    this.applyPanelPosition();
+    this.queueActiveUpdate();
+  };
+
   private applyPanelPosition(): void {
     if (!this.root || !this.panelPosition) {
       return;
     }
 
-    this.root.style.setProperty("--gpt-reader-left", `${this.panelPosition.left}px`);
-    this.root.style.setProperty("--gpt-reader-top", `${this.panelPosition.top}px`);
-    this.panelHeight = this.constrainPanelHeight(this.panelHeight);
-    this.applyPanelHeight();
+    // Keep the preferred coordinates for when the larger display returns.
+    const { left, top } = this.constrainPanelPosition(this.panelPosition.left, this.panelPosition.top);
+    this.root.style.setProperty("--gpt-reader-left", `${left}px`);
+    this.root.style.setProperty("--gpt-reader-top", `${top}px`);
   }
 
   private constrainPanelPosition(left: number, top: number): PanelPosition {
